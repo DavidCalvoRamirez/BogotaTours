@@ -1,0 +1,34 @@
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.cards-container {
+  display: flex;
+  gap: 40px;
+}
+
+.option-card {
+  width: 300px;
+  text-align: center;
+  cursor: pointer;
+  padding-bottom: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.option-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.icon {
+  font-size: 60px;
+  color: #3f51b5;
+  margin: auto;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 15px;
+}

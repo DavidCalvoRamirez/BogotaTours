@@ -1,0 +1,25 @@
+<div class="main-form-container">
+    <form [formGroup]="formTour">
+
+        <mat-form-field appearance="outline">
+            <mat-label>Nombre Completo</mat-label>
+            <input matInput formControlName="nombre">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Descripción</mat-label>
+            <input matInput formControlName="descripcion">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Precio por persona</mat-label>
+            <input matInput type="number" formControlName="precioPersona">
+        </mat-form-field>
+
+        <div class="button-container">
+            <button mat-raised-button type="button" (click)="guardar()">Guardar</button>
+            <button mat-raised-button type="button" (click)="volver()">Volver</button>
+        </div>
+
+    </form>
+</div>

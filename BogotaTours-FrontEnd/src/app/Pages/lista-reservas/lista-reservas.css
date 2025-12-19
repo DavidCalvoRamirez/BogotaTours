@@ -1,0 +1,43 @@
+.container {
+  padding: 15px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card-table {
+  padding: 10px;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+  font-weight: bold;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.no-data {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  color: #666;
+}

@@ -1,0 +1,21 @@
+# ======================
+# .NET / Visual Studio
+# ======================
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# ======================
+# Angular / Node
+# ======================
+node_modules/
+dist/
+.angular/
+
+# ======================
+# Configuraciones locales
+# ======================
+appsettings.Development.json
+.env

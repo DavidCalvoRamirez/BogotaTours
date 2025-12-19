@@ -1,0 +1,70 @@
+<div class="main-form-container">
+
+    <mat-card class="form-card">
+        <mat-card-header>
+            <mat-card-title>
+                {{ esCreacion() ? 'Crear Nueva Reserva' : 'Editar Reserva' }}
+            </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="formReserva" (ngSubmit)="guardar()">
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre del Cliente</mat-label>
+                    <input matInput formControlName="nombre" placeholder="Ej: Juan Pérez">
+                    <mat-error *ngIf="formReserva.get('nombre')?.hasError('required')">El nombre es
+                        obligatorio.</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Correo Electrónico</mat-label>
+                    <input matInput formControlName="correo" type="email" placeholder="ejemplo@dominio.com">
+                    <mat-error *ngIf="formReserva.get('correo')?.hasError('required')">El correo es
+                        obligatorio.</mat-error>
+                    <mat-error *ngIf="formReserva.get('correo')?.hasError('email')">Formato de correo
+                        inválido.</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Fecha de la Reserva</mat-label>
+                    <input matInput [matDatepicker]="picker" [min]="fechaMinima" formControlName="fechaReserva">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-error *ngIf="formReserva.get('fechaReserva')?.hasError('required')">La fecha es
+                        obligatoria.</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Cantidad de Personas</mat-label>
+                    <input matInput type="number" formControlName="cantPersonas" min="1">
+                    <mat-error *ngIf="formReserva.get('cantPersonas')?.hasError('required')">La cantidad es
+                        obligatoria.</mat-error>
+                    <mat-error *ngIf="formReserva.get('cantPersonas')?.hasError('min')">Debe ser al menos 1
+                        persona.</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Seleccionar Tour</mat-label>
+                    <mat-select formControlName="idTour">
+                        <mat-option *ngFor="let tour of listaTours" [value]="tour.idTour">
+                            {{ tour.nombre }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="formReserva.get('idTour')?.hasError('required')">Debe seleccionar un
+                        Tour.</mat-error>
+                </mat-form-field>
+
+                <div class="button-container">
+                    <button mat-raised-button color="primary" [disabled]="formReserva.invalid" type="submit">
+                        Guardar
+                    </button>
+                    <button mat-raised-button color="warn" (click)="volver()" type="button">
+                        Volver
+                    </button>
+                </div>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>
